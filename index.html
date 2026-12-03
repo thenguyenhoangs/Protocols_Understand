@@ -1,0 +1,1702 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protocol Explorer — Giao thức Truyền thông Công nghiệp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'accent-alert': '#DC2626',
+        'on-accent-alert': '#FFFFFF',
+        'accent-alert-bg': '#FEF2F2',
+        'light-primary': '#002771',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E3C9A',
+        'light-on-primary-container': '#DBE1FF',
+        'light-secondary': '#525D83',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7D3FF',
+        'light-on-secondary-container': '#1A1B21',
+        'light-tertiary': '#541A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#792900',
+        'light-on-tertiary-container': '#FFDBCE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DAD9E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3FB',
+        'light-surface-container': '#EEEDF6',
+        'light-surface-container-high': '#E8E7F0',
+        'light-surface-container-highest': '#E2E2EA',
+        'light-on-surface': '#1A1B21',
+        'light-surface-variant': '#E0E1F0',
+        'light-on-surface-variant': '#444652',
+        'light-outline': '#747683',
+        'light-outline-variant': '#C4C6D4',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0F8',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#0E3C9A',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#BAC5F0',
+        'dark-on-secondary': '#232F52',
+        'dark-secondary-container': '#3A456A',
+        'dark-on-secondary-container': '#E2E2EA',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#591C00',
+        'dark-tertiary-container': '#792900',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121319',
+        'dark-on-background': '#E2E2EA',
+        'dark-surface': '#121319',
+        'dark-surface-dim': '#121319',
+        'dark-surface-bright': '#38393F',
+        'dark-surface-container-lowest': '#0C0E14',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#282A30',
+        'dark-surface-container-highest': '#33343B',
+        'dark-on-surface': '#E2E2EA',
+        'dark-surface-variant': '#444652',
+        'dark-on-surface-variant': '#C4C6D4',
+        'dark-outline': '#8E909E',
+        'dark-outline-variant': '#444652',
+        'dark-inverse-surface': '#E2E2EA',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3559B7',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'packet-travel': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'packet-travel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'packet-travel': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=PT+Sans:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(14, 60, 154, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 60, 154, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(180, 197, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(180, 197, 255, 0.07) 1px, transparent 1px);
+    }
+    @keyframes packetPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.85; }
+    }
+    .packet-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: packetPulse 1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP COMMAND BAR -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm border border-light-primary dark:border-dark-primary bg-light-surface dark:bg-dark-surface flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <polyline points="3 7 12 12 21 7"></polyline>
+              <line x1="12" y1="22" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-md tracking-wide uppercase text-light-primary dark:text-dark-primary leading-none" data-design-text-token="title-md">
+              PROTOCOL <span class="italic font-normal">EXPLORER</span>
+            </h1>
+            <p class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">
+              GIAO THỨC TRUYỀN THÔNG CÔNG NGHIỆP (OT / FIELDBUS)
+            </p>
+          </div>
+        </div>
+
+        <!-- Searchbar -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="relative flex items-center w-full sm:w-80 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-sm px-gutter-md py-gutter-xs focus-within:border-light-primary dark:focus-within:border-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+          <input id="protocol-search" type="search" aria-label="Tìm kiếm giao thức công nghiệp" placeholder="Tìm RS485, Modbus, CAN..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:ring-0">
+          <kbd class="ml-gutter-sm px-gutter-xs py-0.5 rounded-xs border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Ctrl K</kbd>
+        </form>
+
+        <!-- Toolbar Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="toggle-left-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Ẩn/hiện danh sách giao thức" aria-label="Ẩn hoặc hiện danh sách giao thức" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+
+          <button id="toggle-right-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Ẩn/hiện tổng quan giao thức" aria-label="Ẩn hoặc hiện tổng quan giao thức" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">dock_to_left</span>
+          </button>
+
+          <div class="inline-flex items-center border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+            <button id="theme-light-btn" type="button" aria-label="Chế độ sáng" class="inline-flex items-center justify-center w-8 h-8 bg-light-primary text-light-on-primary dark:bg-dark-surface-container dark:text-dark-on-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md">light_mode</span>
+            </button>
+            <button id="theme-dark-btn" type="button" aria-label="Chế độ tối" class="inline-flex items-center justify-center w-8 h-8 bg-light-surface-container-lowest text-light-on-surface-variant dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md">dark_mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKBENCH GRID -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md p-gutter-md items-stretch">
+
+      <!-- LEFT SIDEBAR: PROTOCOL EXPLORER LIST -->
+      <aside id="left-sidebar" class="lg:col-span-3 flex flex-col bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <h2 class="font-headline text-title-sm uppercase text-light-primary dark:text-dark-primary mb-gutter-md" data-design-text-token="title-sm">
+            GIAO THỨC CÔNG NGHIỆP
+          </h2>
+
+          <!-- Category Filter Tabs -->
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div id="category-tabs" role="tablist" aria-label="Phân loại giao thức" class="flex flex-wrap items-center gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+              <button role="tab" data-cat="all" aria-selected="true" class="cat-tab px-gutter-sm py-gutter-xs rounded-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm uppercase">
+                <span data-design-text-token="label-sm">TẤT CẢ 6</span>
+              </button>
+              <button role="tab" data-cat="serial" aria-selected="false" class="cat-tab px-gutter-sm py-gutter-xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase">
+                <span data-design-text-token="label-sm">NỐI TIẾP 2</span>
+              </button>
+              <button role="tab" data-cat="fieldbus" aria-selected="false" class="cat-tab px-gutter-sm py-gutter-xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase">
+                <span data-design-text-token="label-sm">BUS 3</span>
+              </button>
+              <button role="tab" data-cat="app" aria-selected="false" class="cat-tab px-gutter-sm py-gutter-xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase">
+                <span data-design-text-token="label-sm">OT 1</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Protocol List Container -->
+        <div id="protocol-list" class="flex-1 p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: DIAGRAM CANVAS + PACKET FLOW -->
+      <section id="center-workbench" class="lg:col-span-6 flex flex-col gap-gutter-md">
+
+        <!-- TOP: INTERACTIVE NETWORK / SEQUENCE DIAGRAM -->
+        <div class="flex-1 min-h-[380px] flex flex-col bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden blueprint-grid relative">
+
+          <!-- Diagram Mode Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md z-10">
+            <!-- COMPONENT: tabs-with-icon -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+              <div role="tablist" aria-label="Chế độ sơ đồ" class="inline-flex items-center bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-xs gap-gutter-xs">
+                <button id="view-network-btn" role="tab" aria-selected="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm uppercase shrink-0 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hub</span>
+                  <span data-design-text-token="label-sm">MẠNG</span>
+                </button>
+                <button id="view-sequence-btn" role="tab" aria-selected="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase shrink-0 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+                  <span data-design-text-token="label-sm">TRÌNH TỰ</span>
+                </button>
+                <button id="view-builder-btn" role="tab" aria-selected="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase shrink-0 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+                  <span data-design-text-token="label-sm">TẠO GÓI</span>
+                </button>
+                <button id="view-pinout-btn" role="tab" aria-selected="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase shrink-0 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">cable</span>
+                  <span data-design-text-token="label-sm">ĐẤU DÂY</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Current Step Pill -->
+            <div id="diagram-step-pill" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <span class="w-2 h-2 rounded-full bg-accent-alert shrink-0" aria-hidden="true"></span>
+              <span id="diagram-step-label" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+                BƯỚC 1 / 4
+              </span>
+            </div>
+          </div>
+
+          <!-- SVG Diagram Viewport -->
+          <div id="diagram-viewport" class="flex-1 flex items-center justify-center px-gutter-lg pb-gutter-lg">
+            <!-- Network or Sequence SVG injected here -->
+          </div>
+
+          <!-- Interactive Packet Builder Viewport -->
+          <div id="packet-builder-viewport" class="hidden flex-1 px-gutter-lg pb-gutter-lg overflow-y-auto">
+            <!-- Packet Builder UI injected here -->
+          </div>
+
+          <!-- Pinout & Wiring Diagram Viewport -->
+          <div id="pinout-viewport" class="hidden flex-1 px-gutter-lg pb-gutter-lg overflow-y-auto">
+            <!-- Pinout & Wiring UI injected here -->
+          </div>
+        </div>
+
+        <!-- BOTTOM: PACKET FLOW ANALYZER -->
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+
+          <!-- Packet Flow Header & Playback Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <h2 class="font-headline text-title-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="title-sm">
+                LUỒNG GÓI TIN
+              </h2>
+              <div class="flex items-center gap-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2 h-2 rounded-full bg-info"></span>Yêu cầu</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2 h-2 rounded-full bg-success"></span>Phản hồi</span>
+                <span class="inline-flex items-center gap-gutter-xs"><span class="w-2 h-2 rounded-full bg-warning"></span>Điều khiển / Token</span>
+              </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <select id="fault-select" aria-label="Mô phỏng lỗi đường truyền" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0">
+                <option value="none" selected>Trạng thái: Bình thường</option>
+                <option value="crc">Lỗi: Sai CRC / FCS</option>
+                <option value="term">Lỗi: Thiếu 120Ω đầu cuối</option>
+                <option value="polarity">Lỗi: Đảo cực dây A/B</option>
+              </select>
+
+              <select id="speed-select" aria-label="Tốc độ mô phỏng" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0">
+                <option value="1800">0.5×</option>
+                <option value="1100" selected>1×</option>
+                <option value="600">2×</option>
+              </select>
+
+              <button id="prev-step-btn" type="button" aria-label="Bước trước" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md">chevron_left</span>
+              </button>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button id="play-pause-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-8 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span id="play-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span id="play-label" class="font-label text-label-lg uppercase" data-design-text-token="label-lg">PHÁT</span>
+              </button>
+
+              <button id="next-step-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">BƯỚC</span>
+              </button>
+
+              <button id="reset-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Đặt lại mô phỏng" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
+                <span class="material-symbols-outlined text-title-md">refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Packet Table -->
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse tabular-nums">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">STT</th>
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">THỜI GIAN</th>
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">NGUỒN</th>
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">ĐÍCH</th>
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">GIAO THỨC</th>
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">NỘI DUNG KHUNG TIN</th>
+                  <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">CỠ</th>
+                </tr>
+              </thead>
+              <tbody id="packet-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: PROTOCOL OVERVIEW -->
+      <aside id="right-sidebar" class="lg:col-span-3 flex flex-col bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <h2 class="font-headline text-title-sm uppercase text-light-primary dark:text-dark-primary" data-design-text-token="title-sm">
+            TỔNG QUAN GIAO THỨC
+          </h2>
+        </div>
+
+        <div id="overview-content" class="p-gutter-lg flex flex-col gap-gutter-lg">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    const PROTOCOLS = [
+      {
+        id: 'modbus',
+        name: 'Modbus RTU / TCP',
+        shortDesc: 'Truyền thông Master-Slave công nghiệp',
+        category: 'app',
+        layer: 'Ứng dụng (Layer 7) / Liên kết',
+        electrical: 'RS-485 (RTU) hoặc Ethernet (TCP)',
+        baud: '9.600 – 115.200 bps / 100 Mbps',
+        topology: 'Master-Slave (RTU) / Client-Server (TCP)',
+        errorCheck: 'CRC-16 (RTU) / TCP Checksum',
+        standard: 'Modbus Organization / IEC 61158',
+        overview: 'Modbus là giao thức truyền thông công nghiệp phổ biến nhất để kết nối PLC, biến tần, đồng hồ đo và HMI. Thiết bị Master gửi khung yêu cầu chứa mã hàm (Function Code) và Slave phản hồi dữ liệu thanh ghi kèm mã kiểm tra lỗi CRC-16.',
+        nodes: [
+          { id: 'master', label: 'PLC Master', sub: 'Addr: 0x00', x: 130, y: 155, icon: 'memory' },
+          { id: 'bus', label: 'RS-485 Bus', sub: '120Ω Terminated', x: 310, y: 155, icon: 'cable', isBus: true },
+          { id: 'slave1', label: 'Biến tần #01', sub: 'Slave ID: 01', x: 490, y: 80, icon: 'settings_input_component' },
+          { id: 'slave2', label: 'Cảm biến #02', sub: 'Slave ID: 02', x: 490, y: 230, icon: 'sensors' }
+        ],
+        steps: [
+          { title: 'KHỞI TẠO YÊU CẦU', desc: 'PLC Master đóng gói lệnh FC03 đọc thanh ghi', from: 'master', to: 'bus', type: 'req' },
+          { title: 'TRUYỀN TRÊN BUS RS-485', desc: 'Khung RTU phát quảng bá tới các Slave', from: 'bus', to: 'slave1', type: 'req' },
+          { title: 'KIỂM TRA ĐỊA CHỈ & CRC', desc: 'Slave #01 khớp ID và xác thực CRC-16', from: 'slave1', to: 'bus', type: 'ctrl' },
+          { title: 'PHẢN HỒI DỮ LIỆU', desc: 'Slave #01 gửi giá trị tần số 50.00 Hz về Master', from: 'bus', to: 'master', type: 'res' }
+        ],
+        packets: [
+          { no: 1, time: '0.000s', src: 'PLC Master', dst: 'Slave #01', proto: 'MODBUS', type: 'req', info: '01 03 00 00 00 02 C4 0B — FC03 Read Holding Regs (0x0000, Qty: 2)', size: '8 B' },
+          { no: 2, time: '0.004s', src: 'RS-485 Bus', dst: 'All Slaves', proto: 'RS-485', type: 'ctrl', info: 'Silent Interval 3.5 char (T3.5) — Kết thúc khung RTU', size: '—' },
+          { no: 3, time: '0.012s', src: 'Slave #01', dst: 'PLC Master', proto: 'MODBUS', type: 'ctrl', info: 'Xác thực Slave ID = 0x01 & CRC-16 OK (0x0BC4)', size: '2 B' },
+          { no: 4, time: '0.018s', src: 'Slave #01', dst: 'PLC Master', proto: 'MODBUS', type: 'res', info: '01 03 04 13 88 00 00 7B 7D — Data: 5000 (50.00 Hz)', size: '9 B' }
+        ]
+      },
+      {
+        id: 'rs232',
+        name: 'RS-232',
+        shortDesc: 'Nối tiếp điểm-điểm song công',
+        category: 'serial',
+        layer: 'Vật lý (Layer 1)',
+        electrical: 'Single-ended ±3V đến ±15V (Logic 1: -12V, Logic 0: +12V)',
+        baud: '1.200 – 115.200 bps (tối đa ~15m)',
+        topology: 'Point-to-Point (1 DTE ↔ 1 DCE)',
+        errorCheck: 'Bit chẵn lẻ (Parity Bit: Even/Odd/None)',
+        standard: 'TIA/EIA-232-F',
+        overview: 'RS-232 là chuẩn giao tiếp nối tiếp điểm-điểm cổ điển dùng dây TXD, RXD và GND riêng biệt, cho phép truyền nhận song công (Full-Duplex). Do dùng điện áp đơn cực so với đất chung, khoảng cách truyền giới hạn khoảng 15 mét.',
+        nodes: [
+          { id: 'dte', label: 'Máy tính / HMI (DTE)', sub: 'Cổng COM1 (DB9)', x: 140, y: 155, icon: 'computer' },
+          { id: 'cable', label: 'Cáp chéo TX/RX', sub: '±12V Full-Duplex', x: 310, y: 155, icon: 'cable', isBus: true },
+          { id: 'dce', label: 'Bộ điều khiển (DCE)', sub: 'UART 8N1', x: 480, y: 155, icon: 'developer_board' }
+        ],
+        steps: [
+          { title: 'BẮT TAY RTS / CTS', desc: 'DTE bật đường RTS báo sẵn sàng truyền', from: 'dte', to: 'dce', type: 'ctrl' },
+          { title: 'XÁC NHẬN CTS', desc: 'DCE kéo CTS xuống mức tích cực', from: 'dce', to: 'dte', type: 'ctrl' },
+          { title: 'TRUYỀN KHUNG UART', desc: 'Gửi 1 Start + 8 Data + 1 Stop bit qua TXD', from: 'dte', to: 'dce', type: 'req' },
+          { title: 'PHẢN HỒI RXD', desc: 'DCE trả chuỗi ASCII xác nhận qua RXD', from: 'dce', to: 'dte', type: 'res' }
+        ],
+        packets: [
+          { no: 1, time: '0.000s', src: 'DTE (PC)', dst: 'DCE (PLC)', proto: 'RS-232', type: 'ctrl', info: 'RTS = +12V (ON) — Yêu cầu quyền gửi dữ liệu', size: '1 bit' },
+          { no: 2, time: '0.002s', src: 'DCE (PLC)', dst: 'DTE (PC)', proto: 'RS-232', type: 'ctrl', info: 'CTS = +12V (ON) — Sẵn sàng nhận khung UART', size: '1 bit' },
+          { no: 3, time: '0.005s', src: 'DTE (TXD)', dst: 'DCE (RXD)', proto: 'UART', type: 'req', info: 'Frame 8N1: [Start 0] 0x52 0x45 0x41 0x44 ("READ") [Stop 1]', size: '40 bit' },
+          { no: 4, time: '0.011s', src: 'DCE (TXD)', dst: 'DTE (RXD)', proto: 'UART', type: 'res', info: 'Frame 8N1: 0x4F 0x4B 0x0D 0x0A ("OK\\r\\n")', size: '40 bit' }
+        ]
+      },
+      {
+        id: 'rs485',
+        name: 'RS-485',
+        shortDesc: 'Truyền vi sai đa điểm bán song công',
+        category: 'serial',
+        layer: 'Vật lý (Layer 1)',
+        electrical: 'Vi sai cân bằng (Differential A/B, ±1.5V – ±5V)',
+        baud: '9.600 bps – 10 Mbps (tối đa 1.200m)',
+        topology: 'Multi-drop Daisy Chain (tối đa 32/256 nút)',
+        errorCheck: 'Phụ thuộc giao thức lớp trên (Modbus/Profibus)',
+        standard: 'TIA/EIA-485-A',
+        overview: 'RS-485 truyền tín hiệu dựa trên hiệu điện thế giữa hai dây xoắn đôi A (+) và B (-), giúp triệt tiêu nhiễu điện từ (EMI) cực tốt trong môi trường nhà máy. Cần điện trở đầu cuối 120Ω ở hai đầu đường dây để chống phản xạ sóng.',
+        nodes: [
+          { id: 'master', label: 'PLC Master', sub: 'DE/RE = HIGH (TX)', x: 120, y: 155, icon: 'memory' },
+          { id: 'bus', label: 'Cặp dây xoắn A/B', sub: '120Ω ↔ 120Ω', x: 310, y: 155, icon: 'cable', isBus: true },
+          { id: 'node1', label: 'Đồng hồ #1', sub: 'DE/RE = LOW (RX)', x: 490, y: 75, icon: 'speed' },
+          { id: 'node2', label: 'Cảm biến #2', sub: 'DE/RE = LOW (RX)', x: 490, y: 235, icon: 'sensors' }
+        ],
+        steps: [
+          { title: 'KÍCH HOẠT BỘ PHÁT (DE)', desc: 'Master chuyển transceiver sang chế độ phát', from: 'master', to: 'bus', type: 'ctrl' },
+          { title: 'PHÁT TÍN HIỆU VI SAI', desc: 'Đẩy mức chênh áp V(A) - V(B) lên đường truyền', from: 'bus', to: 'node1', type: 'req' },
+          { title: 'CHUYỂN SANG THU (RE)', desc: 'Master hạ DE về 0 để nhường đường truyền', from: 'master', to: 'bus', type: 'ctrl' },
+          { title: 'ĐỒNG HỒ #1 PHẢN HỒI', desc: 'Node #1 bật DE và gửi dữ liệu vi sai về Master', from: 'node1', to: 'master', type: 'res' }
+        ],
+        packets: [
+          { no: 1, time: '0.000s', src: 'PLC Master', dst: 'Transceiver', proto: 'RS-485', type: 'ctrl', info: 'Pin DE = 1, RE = 1 — Chuyển sang chế độ phát Half-Duplex', size: '—' },
+          { no: 2, time: '0.002s', src: 'Master (A/B)', dst: 'Bus 1200m', proto: 'RS-485', type: 'req', info: 'Differential +2.5V / -2.5V — Truyền chuỗi byte lệnh', size: '6 B' },
+          { no: 3, time: '0.006s', src: 'PLC Master', dst: 'Transceiver', proto: 'RS-485', type: 'ctrl', info: 'Pin DE = 0, RE = 0 — Giải phóng bus, chuyển sang thu', size: '—' },
+          { no: 4, time: '0.010s', src: 'Đồng hồ #1', dst: 'PLC Master', proto: 'RS-485', type: 'res', info: 'Differential Signal — Trả dữ liệu đo điện áp 220.4V', size: '8 B' }
+        ]
+      },
+      {
+        id: 'canbus',
+        name: 'CANbus',
+        shortDesc: 'Đa chủ phân xử ưu tiên theo ID',
+        category: 'fieldbus',
+        layer: 'Vật lý & Liên kết dữ liệu (Layer 1–2)',
+        electrical: 'Vi sai CAN_H / CAN_L (Dominant 0 / Recessive 1)',
+        baud: '125 kbps – 1 Mbps (CAN FD tới 5 Mbps)',
+        topology: 'Multi-master Bus (120Ω hai đầu)',
+        errorCheck: 'CRC-15, Bit Stuffing, ACK Slot',
+        standard: 'ISO 11898-1 / -2',
+        overview: 'CANbus (Controller Area Network) là mạng đa chủ không cần địa chỉ nút mà định danh theo thông điệp (Message ID). Khi nhiều nút phát cùng lúc, cơ chế phân xử CSMA/CR không phá hủy sẽ cho phép thông điệp có ID nhỏ hơn (mức ưu tiên cao hơn) thắng quyền truyền.',
+        nodes: [
+          { id: 'ecu1', label: 'ECU Động cơ', sub: 'ID: 0x100 (Ưu tiên cao)', x: 130, y: 80, icon: 'precision_manufacturing' },
+          { id: 'ecu2', label: 'Cảm biến góc', sub: 'ID: 0x240 (Ưu tiên thấp)', x: 130, y: 230, icon: 'sensors' },
+          { id: 'bus', label: 'CAN_H / CAN_L', sub: '120Ω Terminated', x: 310, y: 155, icon: 'cable', isBus: true },
+          { id: 'dash', label: 'Màn hình HMI', sub: 'Receiver Node', x: 490, y: 155, icon: 'monitor_heart' }
+        ],
+        steps: [
+          { title: 'PHÂN XỬ BIT (ARBITRATION)', desc: 'ECU1 (0x100) và ECU2 (0x240) cùng gửi SOF', from: 'ecu1', to: 'bus', type: 'ctrl' },
+          { title: 'ECU1 THẮNG QUYỀN BUS', desc: 'Bit Dominant (0) của 0x100 thắng Recessive (1)', from: 'bus', to: 'dash', type: 'req' },
+          { title: 'TRUYỀN DATA & CRC-15', desc: 'Gửi 8 byte vòng tua máy + mã CRC-15', from: 'ecu1', to: 'dash', type: 'req' },
+          { title: 'XÁC NHẬN ACK SLOT', desc: 'Các nút nhận kéo bit ACK về Dominant (0)', from: 'dash', to: 'ecu1', type: 'res' }
+        ],
+        packets: [
+          { no: 1, time: '0.000s', src: 'ECU1 & ECU2', dst: 'CAN Bus', proto: 'CAN 2.0A', type: 'ctrl', info: 'SOF + Arbitration: ID 0x100 thắng ID 0x240 (Non-destructive)', size: '12 bit' },
+          { no: 2, time: '0.001s', src: 'ECU Động cơ', dst: 'Broadcast', proto: 'CAN 2.0A', type: 'req', info: 'ID: 0x100 | DLC: 8 | Data: 0B B8 00 00 4E 20 00 00 (3000 RPM)', size: '8 B' },
+          { no: 3, time: '0.002s', src: 'ECU Động cơ', dst: 'Broadcast', proto: 'CAN 2.0A', type: 'ctrl', info: 'CRC-15 Sequence: 0x3A9F + CRC Delimiter', size: '16 bit' },
+          { no: 4, time: '0.003s', src: 'Màn hình HMI', dst: 'ECU Động cơ', proto: 'CAN 2.0A', type: 'res', info: 'ACK Slot = Dominant (0) — Xác nhận nhận khung không lỗi', size: '2 bit' }
+        ]
+      },
+      {
+        id: 'profibus',
+        name: 'Profibus DP',
+        shortDesc: 'Truyền thông vòng thẻ bài & chu kỳ nhanh',
+        category: 'fieldbus',
+        layer: 'Vật lý, Liên kết (FDL) & Ứng dụng (DP)',
+        electrical: 'RS-485 (tím) hoặc cáp quang',
+        baud: '9.6 kbps – 12 Mbps',
+        topology: 'Multi-master Token Ring + Master-Slave',
+        errorCheck: 'FCS (Frame Check Sequence) 8-bit',
+        standard: 'IEC 61158 / EN 50170',
+        overview: 'Profibus DP (Decentralized Periphery) tối ưu cho trao đổi dữ liệu tốc độ cao giữa PLC và các trạm I/O phân tán, biến tần. Nhiều trạm Master luân chuyển quyền điều khiển qua cơ chế Token Passing, sau đó thực hiện polling theo chu kỳ với các Slave.',
+        nodes: [
+          { id: 'm1', label: 'PLC Master #1', sub: 'FDL Addr: 02', x: 130, y: 80, icon: 'memory' },
+          { id: 'm2', label: 'HMI Master #2', sub: 'FDL Addr: 03', x: 130, y: 230, icon: 'tablet_mac' },
+          { id: 'bus', label: 'Profibus RS-485', sub: '12 Mbps Shielded', x: 310, y: 155, icon: 'cable', isBus: true },
+          { id: 'et200', label: 'ET200S Remote I/O', sub: 'Slave Addr: 05', x: 490, y: 155, icon: 'dns' }
+        ],
+        steps: [
+          { title: 'CHUYỂN THẺ BÀI (TOKEN)', desc: 'Master #2 chuyển Token cho PLC Master #1', from: 'm2', to: 'm1', type: 'ctrl' },
+          { title: 'CẤU HÌNH THAM SỐ (PRM)', desc: 'Master #1 kiểm tra trạng thái Slave #05', from: 'm1', to: 'et200', type: 'ctrl' },
+          { title: 'TRAO ĐỔI CHU KỲ (DATA_EX)', desc: 'Gửi dữ liệu ngõ ra (Output) xuống ET200S', from: 'm1', to: 'et200', type: 'req' },
+          { title: 'NHẬN NGÕ VÀO (INPUT)', desc: 'ET200S trả trạng thái cảm biến về PLC', from: 'et200', to: 'm1', type: 'res' }
+        ],
+        packets: [
+          { no: 1, time: '0.000s', src: 'Master #2', dst: 'Master #1', proto: 'FDL', type: 'ctrl', info: 'SD4 (0xDC) Token Frame — Cấp quyền làm chủ bus cho Addr 02', size: '3 B' },
+          { no: 2, time: '0.001s', src: 'Master #1', dst: 'Slave #05', proto: 'DP-V0', type: 'ctrl', info: 'Slave_Diag Request — Kiểm tra cấu hình GSD & trạng thái sẵn sàng', size: '6 B' },
+          { no: 3, time: '0.002s', src: 'Master #1', dst: 'Slave #05', proto: 'DP-V0', type: 'req', info: 'Data_Exchange Out: DO_Byte0 = 0xAF, AO_Ch1 = 0x1F40', size: '10 B' },
+          { no: 4, time: '0.003s', src: 'Slave #05', dst: 'Master #1', proto: 'DP-V0', type: 'res', info: 'Data_Exchange In: DI_Byte0 = 0x05, AI_Ch1 = 0x32C8 (FCS OK)', size: '10 B' }
+        ]
+      },
+      {
+        id: 'fieldbus',
+        name: 'Foundation Fieldbus H1',
+        shortDesc: 'Bus quá trình cấp nguồn & điều khiển tại chỗ',
+        category: 'fieldbus',
+        layer: 'Vật lý, Liên kết (LAS) & Ứng dụng (FB)',
+        electrical: 'Mã hóa Manchester (31.25 kbps) trên dây nguồn 24VDC',
+        baud: '31.25 kbps (chuẩn H1 cho khu vực cháy nổ)',
+        topology: 'Trunk & Spur (Intrinsic Safety)',
+        errorCheck: 'FCS 16-bit (CRC)',
+        standard: 'IEC 61158 / ISA-50',
+        overview: 'Foundation Fieldbus H1 dùng trong công nghiệp quá trình (dầu khí, hóa chất), cho phép truyền cả nguồn điện và tín hiệu số trên cùng 2 dây. Bộ lập lịch LAS (Link Active Scheduler) điều phối chính xác thời điểm các thiết bị phát dữ liệu và chạy vòng điều khiển PID ngay trên cảm biến/van.',
+        nodes: [
+          { id: 'las', label: 'DCS / LAS Host', sub: 'Link Active Scheduler', x: 130, y: 155, icon: 'hub' },
+          { id: 'bus', label: 'H1 Trunk 31.25kbps', sub: 'Nguồn + Tín hiệu số', x: 310, y: 155, icon: 'cable', isBus: true },
+          { id: 'tx', label: 'Cảm biến áp suất', sub: 'AI Block (Pub)', x: 490, y: 80, icon: 'sensors' },
+          { id: 'valve', label: 'Van điều khiển', sub: 'PID + AO Block (Sub)', x: 490, y: 230, icon: 'valve' }
+        ],
+        steps: [
+          { title: 'CẤP LỆNH COMPEL DATA (CD)', desc: 'LAS phát lệnh mời cảm biến áp suất gửi giá trị', from: 'las', to: 'tx', type: 'ctrl' },
+          { title: 'CẢM BIẾN PUBLISH DỮ LIỆU', desc: 'Cảm biến phát PV = 4.25 bar lên toàn bus', from: 'tx', to: 'valve', type: 'req' },
+          { title: 'TÍNH TOÁN PID TẠI VAN', desc: 'Khối PID trong van tự tính độ mở 62.5%', from: 'valve', to: 'bus', type: 'ctrl' },
+          { title: 'ĐỒNG BỘ THỜI GIAN (TD)', desc: 'LAS phát Time Distribution giữ đồng bộ chu kỳ', from: 'las', to: 'bus', type: 'res' }
+        ],
+        packets: [
+          { no: 1, time: '0.000s', src: 'LAS Host', dst: 'AI Transmitter', proto: 'FF-LAS', type: 'ctrl', info: 'Compel Data (CD) — VCR #12: Yêu cầu phát biến quá trình PV', size: '6 B' },
+          { no: 2, time: '0.015s', src: 'AI Transmitter', dst: 'Van (Sub)', proto: 'FF-H1', type: 'req', info: 'Publisher/Subscriber Data: PV = 4.25 bar (Status: Good)', size: '12 B' },
+          { no: 3, time: '0.032s', src: 'Van điều khiển', dst: 'Internal AO', proto: 'FF-FB', type: 'ctrl', info: 'Control-in-the-Field: PID Output = 62.5% (Không cần qua DCS)', size: '—' },
+          { no: 4, time: '0.050s', src: 'LAS Host', dst: 'All Nodes', proto: 'FF-LAS', type: 'res', info: 'Time Distribution (TD) — Đồng bộ đồng hồ mạng Macrocycle 250ms', size: '8 B' }
+        ]
+      }
+    ];
+
+    let state = {
+      selectedId: 'modbus',
+      category: 'all',
+      search: '',
+      viewMode: 'network', // 'network' | 'sequence' | 'builder'
+      currentStep: 0,
+      isPlaying: false,
+      timer: null,
+      speed: 1100,
+      faultMode: 'none', // 'none' | 'crc' | 'term' | 'polarity'
+      builder: {
+        modbusSlave: '01',
+        modbusFc: '03',
+        modbusAddr: '0000',
+        modbusVal: '0002',
+        canId: '100',
+        canData: '0B B8 00 00 4E 20 00 00',
+        serialText: 'READ',
+        serialParity: '8N1',
+        profibusDest: '05',
+        profibusOut: 'AF 1F 40',
+        ffTag: '12',
+        ffValue: '4.25'
+      }
+    };
+
+    const el = {
+      protocolList: document.getElementById('protocol-list'),
+      diagramViewport: document.getElementById('diagram-viewport'),
+      packetBuilderViewport: document.getElementById('packet-builder-viewport'),
+      pinoutViewport: document.getElementById('pinout-viewport'),
+      diagramStepLabel: document.getElementById('diagram-step-label'),
+      packetTableBody: document.getElementById('packet-table-body'),
+      overviewContent: document.getElementById('overview-content'),
+      searchInput: document.getElementById('protocol-search'),
+      playPauseBtn: document.getElementById('play-pause-btn'),
+      playIcon: document.getElementById('play-icon'),
+      playLabel: document.getElementById('play-label'),
+      prevStepBtn: document.getElementById('prev-step-btn'),
+      nextStepBtn: document.getElementById('next-step-btn'),
+      resetBtn: document.getElementById('reset-btn'),
+      speedSelect: document.getElementById('speed-select'),
+      faultSelect: document.getElementById('fault-select'),
+      viewNetworkBtn: document.getElementById('view-network-btn'),
+      viewSequenceBtn: document.getElementById('view-sequence-btn'),
+      viewBuilderBtn: document.getElementById('view-builder-btn'),
+      viewPinoutBtn: document.getElementById('view-pinout-btn'),
+      leftSidebar: document.getElementById('left-sidebar'),
+      rightSidebar: document.getElementById('right-sidebar'),
+      centerWorkbench: document.getElementById('center-workbench'),
+      toggleLeftBtn: document.getElementById('toggle-left-btn'),
+      toggleRightBtn: document.getElementById('toggle-right-btn'),
+      themeLightBtn: document.getElementById('theme-light-btn'),
+      themeDarkBtn: document.getElementById('theme-dark-btn')
+    };
+
+    function getActiveProtocol() {
+      return PROTOCOLS.find(p => p.id === state.selectedId) || PROTOCOLS[0];
+    }
+
+    function stopPlayback() {
+      state.isPlaying = false;
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+      el.playIcon.textContent = 'play_arrow';
+      el.playLabel.textContent = 'PHÁT';
+    }
+
+    function startPlayback() {
+      stopPlayback();
+      state.isPlaying = true;
+      el.playIcon.textContent = 'pause';
+      el.playLabel.textContent = 'DỪNG';
+      state.timer = setInterval(() => {
+        const proto = getActiveProtocol();
+        state.currentStep = (state.currentStep + 1) % proto.steps.length;
+        renderAll();
+      }, state.speed);
+    }
+
+    function renderProtocolList() {
+      const filtered = PROTOCOLS.filter(p => {
+        const matchCat = state.category === 'all' || p.category === state.category;
+        const q = state.search.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q) || p.standard.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        el.protocolList.innerHTML = `
+          <div class="p-gutter-lg text-center border border-dashed border-light-outline-variant dark:border-dark-outline-variant rounded-sm">
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Không tìm thấy giao thức phù hợp.</p>
+          </div>`;
+        return;
+      }
+
+      el.protocolList.innerHTML = filtered.map(p => {
+        const isSelected = p.id === state.selectedId;
+        if (!isSelected) {
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              onclick="selectProtocol('${p.id}')"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary rounded-sm px-gutter-md py-gutter-sm cursor-pointer transition-colors duration-state-change"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">${p.name}</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">${p.shortDesc}</p>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">chevron_right</span>
+              </div>
+            </div>`;
+        }
+
+        const stepsHtml = p.steps.map((s, idx) => {
+          const active = idx === state.currentStep;
+          return `
+            <button
+              type="button"
+              onclick="jumpToStep(${idx})"
+              class="w-full text-left flex items-start gap-gutter-sm p-gutter-xs rounded-xs transition-colors duration-state-change ${active ? 'bg-light-surface-container-low dark:bg-dark-surface-container-high' : 'hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container'}"
+            >
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full shrink-0 mt-0.5 font-label text-label-sm ${active ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${idx + 1}</span>
+              <div>
+                <div class="font-label text-label-sm uppercase ${active ? 'text-light-primary dark:text-dark-primary font-bold' : 'text-light-on-surface dark:text-dark-on-surface'}">${s.title}</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${s.desc}</div>
+              </div>
+            </button>`;
+        }).join('');
+
+        return `
+          <div class="border border-accent-alert rounded-sm overflow-hidden bg-light-surface-container-lowest dark:bg-dark-surface-container">
+            <div
+              role="button"
+              tabindex="0"
+              onclick="selectProtocol('${p.id}')"
+              class="bg-accent-alert-bg dark:bg-dark-error-container px-gutter-md py-gutter-sm border-b border-accent-alert flex items-center justify-between gap-gutter-sm cursor-pointer"
+            >
+              <div>
+                <h3 class="font-headline text-title-sm text-light-on-background dark:text-dark-on-error-container font-bold" data-design-text-token="title-sm">${p.name}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-error-container" data-design-text-token="body-sm">${p.shortDesc}</p>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-accent-alert dark:text-dark-on-error-container">expand_more</span>
+            </div>
+            <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+              ${stepsHtml}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderDiagram() {
+      const p = getActiveProtocol();
+      const step = p.steps[state.currentStep] || p.steps[0];
+      el.diagramStepLabel.textContent = `BƯỚC ${state.currentStep + 1} / ${p.steps.length}`;
+
+      if (state.viewMode === 'network') {
+        const nodeMap = {};
+        p.nodes.forEach(n => nodeMap[n.id] = n);
+
+        // Draw schematic connections from every node to bus (or sequential if no bus)
+        const busNode = p.nodes.find(n => n.isBus);
+        let edgesSvg = '';
+        if (busNode) {
+          p.nodes.filter(n => !n.isBus).forEach(n => {
+            edgesSvg += `<line x1="${n.x}" y1="${n.y}" x2="${busNode.x}" y2="${busNode.y}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" class="text-light-outline dark:text-dark-outline" />`;
+          });
+        } else {
+          for (let i = 0; i < p.nodes.length - 1; i++) {
+            edgesSvg += `<line x1="${p.nodes[i].x}" y1="${p.nodes[i].y}" x2="${p.nodes[i+1].x}" y2="${p.nodes[i+1].y}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" class="text-light-outline dark:text-dark-outline" />`;
+          }
+        }
+
+        // Active path highlight & animated packet dot
+        const fromNode = nodeMap[step.from] || p.nodes[0];
+        const toNode = nodeMap[step.to] || p.nodes[p.nodes.length - 1];
+        const midX = (fromNode.x + toNode.x) / 2;
+        const midY = (fromNode.y + toNode.y) / 2;
+        const hasFault = state.faultMode !== 'none';
+        const colorClass = hasFault ? 'text-accent-alert' : (step.type === 'res' ? 'text-success' : step.type === 'ctrl' ? 'text-warning' : 'text-info');
+        const pktLabel = state.faultMode === 'crc' ? 'CRC ERR' : state.faultMode === 'term' ? 'NO 120Ω' : state.faultMode === 'polarity' ? 'POL INV' : `${step.type.toUpperCase()} PKT`;
+
+        const activeEdgeSvg = `
+          <line x1="${fromNode.x}" y1="${fromNode.y}" x2="${toNode.x}" y2="${toNode.y}" stroke="currentColor" stroke-width="3" ${hasFault ? 'stroke-dasharray="6 4"' : ''} class="${colorClass}" />
+          <circle cx="${midX}" cy="${midY}" r="7" fill="currentColor" class="${colorClass} packet-dot" />
+          <rect x="${midX - 58}" y="${midY - 28}" width="116" height="20" rx="2" fill="currentColor" class="${hasFault ? 'text-accent-alert' : 'text-light-primary dark:text-dark-primary'}" />
+          <text x="${midX}" y="${midY - 14}" text-anchor="middle" fill="#FFFFFF" class="font-label text-[10px] font-bold">${pktLabel}</text>
+        `;
+
+        const nodesHtml = p.nodes.map(n => {
+          const isEndpoint = n.id === step.from || n.id === step.to;
+          return `
+            <g transform="translate(${n.x}, ${n.y})">
+              <rect x="-56" y="-32" width="112" height="64" rx="4"
+                class="${isEndpoint ? 'fill-light-surface-container-lowest dark:fill-dark-surface-container-high stroke-light-primary dark:stroke-dark-primary' : 'fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant'}"
+                stroke-width="${isEndpoint ? '2' : '1.5'}" />
+              <text x="0" y="-6" text-anchor="middle" class="font-headline text-[12px] font-bold fill-light-primary dark:fill-dark-primary">${n.label}</text>
+              <text x="0" y="14" text-anchor="middle" class="font-mono text-[10px] fill-light-on-surface-variant dark:fill-dark-on-surface-variant">${n.sub}</text>
+            </g>`;
+        }).join('');
+
+        el.diagramViewport.innerHTML = `
+          <svg viewBox="0 0 620 300" class="w-full max-w-2xl h-auto select-none" role="img" aria-label="Sơ đồ mạng ${p.name}">
+            ${edgesSvg}
+            ${activeEdgeSvg}
+            ${nodesHtml}
+          </svg>`;
+      } else {
+        // Sequence Diagram View
+        const seqNodes = p.nodes.filter(n => !n.isBus);
+        const colW = 540 / Math.max(seqNodes.length, 1);
+        const startX = 40 + colW / 2;
+
+        const lifelines = seqNodes.map((n, i) => {
+          const cx = startX + i * colW;
+          return `
+            <rect x="${cx - 55}" y="12" width="110" height="32" rx="3" class="fill-light-surface-container-low dark:fill-dark-surface-container-high stroke-light-primary dark:stroke-dark-primary" stroke-width="1.5" />
+            <text x="${cx}" y="32" text-anchor="middle" class="font-headline text-[11px] font-bold fill-light-primary dark:fill-dark-primary">${n.label}</text>
+            <line x1="${cx}" y1="44" x2="${cx}" y2="285" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" class="text-light-outline-variant dark:text-dark-outline-variant" />
+          `;
+        }).join('');
+
+        const arrows = p.steps.map((s, idx) => {
+          const y = 78 + idx * 52;
+          let fromIdx = seqNodes.findIndex(n => n.id === s.from);
+          let toIdx = seqNodes.findIndex(n => n.id === s.to);
+          if (fromIdx === -1) fromIdx = 0;
+          if (toIdx === -1) toIdx = seqNodes.length - 1;
+          if (fromIdx === toIdx) toIdx = (fromIdx + 1) % seqNodes.length;
+
+          const x1 = startX + fromIdx * colW;
+          const x2 = startX + toIdx * colW;
+          const isCurrent = idx === state.currentStep;
+          const colorCls = isCurrent ? 'text-accent-alert' : 'text-light-primary dark:text-dark-primary';
+
+          return `
+            <g opacity="${isCurrent ? '1' : '0.45'}">
+              <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="${isCurrent ? '2.5' : '1.5'}" class="${colorCls}" />
+              <circle cx="${x2}" cy="${y}" r="4" fill="currentColor" class="${colorCls}" />
+              <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" class="font-mono text-[10px] font-bold fill-light-on-surface dark:fill-dark-on-surface">${idx + 1}. ${s.title}</text>
+            </g>`;
+        }).join('');
+
+        el.diagramViewport.innerHTML = `
+          <svg viewBox="0 0 620 300" class="w-full max-w-2xl h-auto select-none" role="img" aria-label="Sơ đồ trình tự ${p.name}">
+            ${lifelines}
+            ${arrows}
+          </svg>`;
+      }
+    }
+
+    function renderPacketTable() {
+      const p = getActiveProtocol();
+      const faultMessages = {
+        crc: `[CRC/FCS ERROR] Khung tin bị nhiễu bit — Thiết bị nhận hủy khung & chờ Master phát lại (Retry #1)`,
+        term: `[REFLECTION ERROR] Thiếu điện trở 120Ω đầu cuối — Sóng phản xạ làm méo sườn xung vi sai`,
+        polarity: `[POLARITY INVERTED] Đảo cực A/B (hoặc CAN_H/L) — Mất đồng bộ Start/Idle, Timeout 1000ms`
+      };
+      const rowsHtml = p.packets.map((pkt, idx) => {
+        const isCurrent = idx === state.currentStep;
+        const badgeColor = pkt.type === 'res' ? 'bg-success text-on-success' : pkt.type === 'ctrl' ? 'bg-warning text-on-warning' : 'bg-info text-on-info';
+        return `
+          <tr
+            onclick="jumpToStep(${idx})"
+            class="cursor-pointer transition-colors duration-state-change ${isCurrent ? 'bg-accent-alert-bg dark:bg-dark-error-container' : 'hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container'}"
+          >
+            <td class="px-gutter-md py-gutter-xs font-mono text-mono-md">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full font-label text-label-sm ${badgeColor}">${pkt.no}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${pkt.time}</td>
+            <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">${pkt.src}</td>
+            <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">${pkt.dst}</td>
+            <td class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">${pkt.proto}</td>
+            <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">${pkt.info}</td>
+            <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">${pkt.size}</td>
+          </tr>`;
+      }).join('');
+
+      const faultRow = state.faultMode !== 'none' ? `
+        <tr class="bg-accent-alert-bg dark:bg-dark-error-container">
+          <td class="px-gutter-md py-gutter-xs font-mono text-mono-md">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full font-label text-label-sm bg-accent-alert text-on-accent-alert">!</span>
+          </td>
+          <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-accent-alert dark:text-dark-on-error-container">FAULT</td>
+          <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-accent-alert dark:text-dark-on-error-container">Bus</td>
+          <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-accent-alert dark:text-dark-on-error-container">Master</td>
+          <td class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-accent-alert dark:text-dark-on-error-container">ERR</td>
+          <td class="px-gutter-md py-gutter-xs font-mono text-mono-md font-bold text-accent-alert dark:text-dark-on-error-container">${faultMessages[state.faultMode]}</td>
+          <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-accent-alert dark:text-dark-on-error-container text-right">DROP</td>
+        </tr>` : '';
+
+      el.packetTableBody.innerHTML = rowsHtml + faultRow;
+    }
+
+    function renderOverview() {
+      const p = getActiveProtocol();
+      const hasFault = state.faultMode !== 'none';
+      const specs = [
+        { k: 'TẦNG OSI', v: p.layer },
+        { k: 'CHUẨN ĐIỆN HỌC', v: p.electrical },
+        { k: 'TỐC ĐỘ (BAUD)', v: p.baud },
+        { k: 'CẤU TRÚC MẠNG', v: p.topology },
+        { k: 'KIỂM TRA LỖI', v: p.errorCheck },
+        { k: 'TIÊU CHUẨN', v: p.standard }
+      ];
+
+      el.overviewContent.innerHTML = `
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary leading-tight" data-design-text-token="headline-lg">${p.name}</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">${p.shortDesc}</p>
+          </div>
+          <span
+            data-component-id="badge-status"
+            data-component-type="badge"
+            data-component-variant="status"
+            role="status"
+            class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase ${hasFault ? 'text-accent-alert' : 'text-success'} shrink-0"
+          >
+            <span class="w-2 h-2 rounded-full ${hasFault ? 'bg-accent-alert' : 'bg-success'}" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">${hasFault ? 'LỖI BUS' : 'HOẠT ĐỘNG'}</span>
+          </span>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty leading-relaxed" data-design-text-token="body-md">
+          ${p.overview}
+        </p>
+
+        <dl class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+          ${specs.map(s => `
+            <div class="grid grid-cols-12 gap-gutter-sm items-baseline">
+              <dt class="col-span-5 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">${s.k}</dt>
+              <dd class="col-span-7 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface font-bold">${s.v}</dd>
+            </div>
+          `).join('')}
+        </dl>
+      `;
+    }
+
+    function calcModbusCRC16(bytes) {
+      let crc = 0xFFFF;
+      for (let b of bytes) {
+        crc ^= b;
+        for (let i = 0; i < 8; i++) {
+          if (crc & 0x0001) crc = (crc >> 1) ^ 0xA001;
+          else crc >>= 1;
+        }
+      }
+      const lo = (crc & 0xFF).toString(16).toUpperCase().padStart(2, '0');
+      const hi = ((crc >> 8) & 0xFF).toString(16).toUpperCase().padStart(2, '0');
+      return [lo, hi];
+    }
+
+    function parseHexBytes(str, expectedLen) {
+      const clean = (str || '').replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+      const out = [];
+      for (let i = 0; i < expectedLen; i++) {
+        const chunk = clean.slice(i * 2, i * 2 + 2).padStart(2, '0');
+        out.push(parseInt(chunk, 16) || 0);
+      }
+      return out;
+    }
+
+    function buildPacketSegments(protoId) {
+      const b = state.builder;
+      if (protoId === 'modbus') {
+        const slave = parseHexBytes(b.modbusSlave, 1);
+        const fc = parseHexBytes(b.modbusFc, 1);
+        const addr = parseHexBytes(b.modbusAddr, 2);
+        const val = parseHexBytes(b.modbusVal, 2);
+        const pdu = [...slave, ...fc, ...addr, ...val];
+        const crc = calcModbusCRC16(pdu);
+        const hex = pdu.map(x => x.toString(16).toUpperCase().padStart(2, '0')).concat(crc);
+        return {
+          segments: [
+            { label: 'SLAVE ID', bytes: hex[0], tone: 'bg-info text-on-info' },
+            { label: 'FUNC CODE', bytes: hex[1], tone: 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' },
+            { label: 'START ADDR', bytes: `${hex[2]} ${hex[3]}`, tone: 'bg-light-surface-container-high dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface' },
+            { label: b.modbusFc === '06' ? 'VALUE' : 'QUANTITY', bytes: `${hex[4]} ${hex[5]}`, tone: 'bg-success text-on-success' },
+            { label: 'CRC-16 (LO HI)', bytes: `${hex[6]} ${hex[7]}`, tone: 'bg-warning text-on-warning' }
+          ],
+          rawHex: hex.join(' '),
+          summary: `FC${hex[1]} Addr 0x${hex[2]}${hex[3]} Val 0x${hex[4]}${hex[5]} [CRC: ${hex[6]}${hex[7]}]`,
+          size: `${hex.length} B`,
+          src: 'PLC Master',
+          dst: `Slave #${hex[0]}`,
+          protoTag: 'MODBUS'
+        };
+      }
+      if (protoId === 'canbus') {
+        const idClean = (b.canId || '100').replace(/[^0-9a-fA-F]/g, '').toUpperCase().slice(0, 3).padStart(3, '0');
+        const dataTokens = (b.canData || '0B B8').trim().split(/\s+/).filter(Boolean).slice(0, 8).map(t => t.replace(/[^0-9a-fA-F]/g, '').toUpperCase().padStart(2, '0').slice(0, 2));
+        const dlc = dataTokens.length.toString(16).toUpperCase().padStart(2, '0');
+        return {
+          segments: [
+            { label: 'SOF', bytes: '0', tone: 'bg-warning text-on-warning' },
+            { label: 'ARB ID (11-BIT)', bytes: `0x${idClean}`, tone: 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' },
+            { label: 'DLC', bytes: `${dataTokens.length} B`, tone: 'bg-info text-on-info' },
+            { label: 'PAYLOAD', bytes: dataTokens.join(' ') || '00', tone: 'bg-success text-on-success' },
+            { label: 'CRC-15 + ACK', bytes: '3A 9F', tone: 'bg-warning text-on-warning' }
+          ],
+          rawHex: `0x${idClean} [${dlc}] ${dataTokens.join(' ')}`,
+          summary: `ID: 0x${idClean} | DLC: ${dataTokens.length} | Data: ${dataTokens.join(' ')}`,
+          size: `${dataTokens.length} B`,
+          src: 'ECU Custom',
+          dst: 'CAN Bus',
+          protoTag: 'CAN 2.0A'
+        };
+      }
+      if (protoId === 'rs232' || protoId === 'rs485') {
+        const text = (b.serialText || 'READ').slice(0, 12);
+        const hexBytes = Array.from(text).map(c => c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+        return {
+          segments: [
+            { label: 'START BIT', bytes: '0', tone: 'bg-warning text-on-warning' },
+            { label: `DATA (${b.serialParity})`, bytes: hexBytes.join(' '), tone: 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' },
+            { label: 'ASCII', bytes: `"${text}"`, tone: 'bg-success text-on-success' },
+            { label: 'STOP BIT', bytes: '1', tone: 'bg-warning text-on-warning' }
+          ],
+          rawHex: hexBytes.join(' '),
+          summary: `UART ${b.serialParity}: ${hexBytes.join(' ')} ("${text}")`,
+          size: `${hexBytes.length} B`,
+          src: protoId === 'rs485' ? 'Master (A/B)' : 'DTE (TXD)',
+          dst: protoId === 'rs485' ? 'Bus RS-485' : 'DCE (RXD)',
+          protoTag: protoId.toUpperCase()
+        };
+      }
+      if (protoId === 'profibus') {
+        const dst = parseHexBytes(b.profibusDest, 1)[0].toString(16).toUpperCase().padStart(2, '0');
+        const outBytes = (b.profibusOut || 'AF 1F 40').trim().split(/\s+/).filter(Boolean).slice(0, 6).map(t => t.replace(/[^0-9a-fA-F]/g, '').toUpperCase().padStart(2, '0').slice(0, 2));
+        const fcs = outBytes.reduce((acc, h) => (acc + parseInt(h, 16)) & 0xFF, parseInt(dst, 16) + 2).toString(16).toUpperCase().padStart(2, '0');
+        return {
+          segments: [
+            { label: 'SD2', bytes: '68', tone: 'bg-warning text-on-warning' },
+            { label: 'DA / SA', bytes: `${dst} 02`, tone: 'bg-info text-on-info' },
+            { label: 'FC (DATA_EX)', bytes: '5D', tone: 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' },
+            { label: 'DU (OUTPUT)', bytes: outBytes.join(' '), tone: 'bg-success text-on-success' },
+            { label: 'FCS + ED', bytes: `${fcs} 16`, tone: 'bg-warning text-on-warning' }
+          ],
+          rawHex: `68 ${dst} 02 5D ${outBytes.join(' ')} ${fcs} 16`,
+          summary: `Data_Exchange Out -> Slave #${dst}: ${outBytes.join(' ')} (FCS: 0x${fcs})`,
+          size: `${outBytes.length + 6} B`,
+          src: 'Master #1',
+          dst: `Slave #${dst}`,
+          protoTag: 'DP-V0'
+        };
+      }
+      // fieldbus
+      return {
+        segments: [
+          { label: 'PREAMBLE', bytes: 'AA', tone: 'bg-warning text-on-warning' },
+          { label: 'VCR TAG', bytes: `#${b.ffTag}`, tone: 'bg-info text-on-info' },
+          { label: 'PV VALUE', bytes: `${b.ffValue} bar`, tone: 'bg-success text-on-success' },
+          { label: 'STATUS', bytes: 'GOOD (0x80)', tone: 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' },
+          { label: 'FCS-16', bytes: '7E 21', tone: 'bg-warning text-on-warning' }
+        ],
+        rawHex: `AA ${b.ffTag} 80 ${b.ffValue} 7E 21`,
+        summary: `FF-H1 VCR #${b.ffTag} Publish: PV = ${b.ffValue} bar (Status: Good)`,
+        size: '12 B',
+        src: 'AI Transmitter',
+        dst: 'Van (Sub)',
+        protoTag: 'FF-H1'
+      };
+    }
+
+    function renderPacketBuilder() {
+      const p = getActiveProtocol();
+      const b = state.builder;
+      const built = buildPacketSegments(p.id);
+      el.diagramStepLabel.textContent = `TẠO KHUNG TIN — ${p.name}`;
+
+      let fieldsHtml = '';
+      if (p.id === 'modbus') {
+        fieldsHtml = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Slave ID (Hex)</span>
+              <input id="bld-modbus-slave" type="text" maxlength="2" value="${b.modbusSlave}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Mã hàm (FC)</span>
+              <select id="bld-modbus-fc" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0">
+                <option value="03" ${b.modbusFc === '03' ? 'selected' : ''}>03 — Read Holding</option>
+                <option value="04" ${b.modbusFc === '04' ? 'selected' : ''}>04 — Read Input</option>
+                <option value="06" ${b.modbusFc === '06' ? 'selected' : ''}>06 — Write Single</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Địa chỉ (Hex 2B)</span>
+              <input id="bld-modbus-addr" type="text" maxlength="4" value="${b.modbusAddr}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">${b.modbusFc === '06' ? 'Giá trị (Hex 2B)' : 'Số lượng (Hex 2B)'}</span>
+              <input id="bld-modbus-val" type="text" maxlength="4" value="${b.modbusVal}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+          </div>`;
+      } else if (p.id === 'canbus') {
+        fieldsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">CAN ID (11-bit Hex)</span>
+              <input id="bld-can-id" type="text" maxlength="3" value="${b.canId}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Data Bytes (tối đa 8 byte Hex)</span>
+              <input id="bld-can-data" type="text" value="${b.canData}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+          </div>`;
+      } else if (p.id === 'rs232' || p.id === 'rs485') {
+        fieldsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Chuỗi dữ liệu ASCII</span>
+              <input id="bld-serial-text" type="text" maxlength="12" value="${b.serialText}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Khung UART</span>
+              <select id="bld-serial-parity" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0">
+                <option value="8N1" ${b.serialParity === '8N1' ? 'selected' : ''}>8N1 (No Parity)</option>
+                <option value="8E1" ${b.serialParity === '8E1' ? 'selected' : ''}>8E1 (Even Parity)</option>
+                <option value="8O1" ${b.serialParity === '8O1' ? 'selected' : ''}>8O1 (Odd Parity)</option>
+              </select>
+            </label>
+          </div>`;
+      } else if (p.id === 'profibus') {
+        fieldsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Slave Addr (Hex)</span>
+              <input id="bld-profibus-dest" type="text" maxlength="2" value="${b.profibusDest}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Output Bytes (Hex)</span>
+              <input id="bld-profibus-out" type="text" value="${b.profibusOut}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+          </div>`;
+      } else {
+        fieldsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">VCR Channel #</span>
+              <input id="bld-ff-tag" type="text" maxlength="4" value="${b.ffTag}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Giá trị PV (bar)</span>
+              <input id="bld-ff-val" type="text" maxlength="8" value="${b.ffValue}" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0" />
+            </label>
+          </div>`;
+      }
+
+      el.packetBuilderViewport.innerHTML = `
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <div>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary">Trình tạo khung tin ${p.name}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chỉnh sửa tham số để tự động tính mã kiểm tra lỗi và gửi vào luồng gói tin.</p>
+            </div>
+            <button
+              id="send-custom-packet-btn"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="button"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container font-label text-label-lg uppercase transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">GỬI VÀO LUỒNG</span>
+            </button>
+          </div>
+
+          ${fieldsHtml}
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">CẤU TRÚC KHUNG TIN (BYTE BREAKDOWN)</span>
+            <div class="flex flex-wrap items-stretch gap-gutter-sm">
+              ${built.segments.map(seg => `
+                <div class="flex flex-col border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+                  <span class="px-gutter-sm py-0.5 font-label text-label-sm uppercase ${seg.tone}">${seg.label}</span>
+                  <span class="px-gutter-sm py-gutter-xs font-mono text-mono-md font-bold bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface text-center">${seg.bytes}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">KHUNG HEX ĐẦY ĐỦ:</span>
+            <code class="font-mono text-mono-md font-bold text-light-primary dark:text-dark-primary">${built.rawHex}</code>
+          </div>
+
+          <!-- HEX FRAME DECODER -->
+          <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">GIẢI MÃ KHUNG HEX (HEX DECODER)</span>
+              <span id="hex-decoder-status" class="font-label text-label-sm uppercase text-success">SẴN SÀNG</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <input
+                id="hex-decoder-input"
+                type="text"
+                value="${built.rawHex}"
+                placeholder="Nhập chuỗi Hex (VD: 01 03 00 00 00 02 C4 0B)"
+                class="flex-1 min-w-[220px] px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0"
+              />
+              <button
+                id="hex-decode-btn"
+                type="button"
+                class="px-gutter-md py-gutter-xs rounded-sm border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low font-label text-label-sm uppercase transition-colors duration-state-change"
+              >GIẢI MÃ</button>
+            </div>
+            <div id="hex-decoder-output" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+              ${built.summary}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind live input listeners
+      const bind = (id, key) => {
+        const node = document.getElementById(id);
+        if (node) {
+          node.addEventListener('input', e => {
+            state.builder[key] = e.target.value;
+            renderPacketBuilder();
+          });
+        }
+      };
+      bind('bld-modbus-slave', 'modbusSlave');
+      bind('bld-modbus-fc', 'modbusFc');
+      bind('bld-modbus-addr', 'modbusAddr');
+      bind('bld-modbus-val', 'modbusVal');
+      bind('bld-can-id', 'canId');
+      bind('bld-can-data', 'canData');
+      bind('bld-serial-text', 'serialText');
+      bind('bld-serial-parity', 'serialParity');
+      bind('bld-profibus-dest', 'profibusDest');
+      bind('bld-profibus-out', 'profibusOut');
+      bind('bld-ff-tag', 'ffTag');
+      bind('bld-ff-val', 'ffValue');
+
+      const decodeBtn = document.getElementById('hex-decode-btn');
+      const decodeInput = document.getElementById('hex-decoder-input');
+      const decodeOut = document.getElementById('hex-decoder-output');
+      const decodeStatus = document.getElementById('hex-decoder-status');
+
+      function runHexDecode() {
+        const raw = (decodeInput.value || '').trim().split(/[\s,]+/).filter(Boolean).map(h => parseInt(h, 16)).filter(n => !isNaN(n) && n >= 0 && n <= 255);
+        if (raw.length < 2) {
+          decodeStatus.textContent = 'CHƯA ĐỦ BYTE';
+          decodeStatus.className = 'font-label text-label-sm uppercase text-warning';
+          decodeOut.textContent = 'Nhập ít nhất 2 byte Hex hợp lệ cách nhau bởi dấu cách.';
+          return;
+        }
+        if (p.id === 'modbus' && raw.length >= 6) {
+          const payload = raw.slice(0, raw.length - 2);
+          const expectedCrc = calcModbusCRC16(payload);
+          const gotLo = raw[raw.length - 2].toString(16).toUpperCase().padStart(2, '0');
+          const gotHi = raw[raw.length - 1].toString(16).toUpperCase().padStart(2, '0');
+          const crcOk = gotLo === expectedCrc[0] && gotHi === expectedCrc[1];
+          decodeStatus.textContent = crcOk ? 'CRC-16 HỢP LỆ' : `CRC LỖI (ĐÚNG: ${expectedCrc.join(' ')})`;
+          decodeStatus.className = `font-label text-label-sm uppercase ${crcOk ? 'text-success' : 'text-accent-alert'}`;
+          decodeOut.textContent = `Slave: 0x${raw[0].toString(16).toUpperCase().padStart(2,'0')} | FC: 0x${raw[1].toString(16).toUpperCase().padStart(2,'0')} | Addr/Data: ${raw.slice(2, raw.length - 2).map(x => x.toString(16).toUpperCase().padStart(2,'0')).join(' ')} | CRC: ${gotLo} ${gotHi}`;
+        } else {
+          const ascii = raw.map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : '.').join('');
+          decodeStatus.textContent = `${raw.length} BYTES`;
+          decodeStatus.className = 'font-label text-label-sm uppercase text-info';
+          decodeOut.textContent = `Hex: ${raw.map(x => x.toString(16).toUpperCase().padStart(2,'0')).join(' ')} | ASCII: "${ascii}"`;
+        }
+      }
+      if (decodeBtn && decodeInput) {
+        decodeBtn.addEventListener('click', runHexDecode);
+        decodeInput.addEventListener('input', runHexDecode);
+      }
+
+      const sendBtn = document.getElementById('send-custom-packet-btn');
+      if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+          const nextNo = p.packets.length + 1;
+          const timeStr = `0.${String(nextNo * 15).padStart(3, '0')}s`;
+          p.packets.push({
+            no: nextNo,
+            time: timeStr,
+            src: built.src,
+            dst: built.dst,
+            proto: built.protoTag,
+            type: 'req',
+            info: `${built.rawHex} — ${built.summary}`,
+            size: built.size
+          });
+          p.steps.push({
+            title: `GÓI TÙY CHỈNH #${nextNo}`,
+            desc: built.summary,
+            from: p.nodes[0].id,
+            to: p.nodes[p.nodes.length - 1].id,
+            type: 'req'
+          });
+          state.currentStep = p.packets.length - 1;
+          renderProtocolList();
+          renderPacketTable();
+        });
+      }
+    }
+
+    const PINOUT_SPECS = {
+      modbus: {
+        connector: 'Terminal Block 3-chân / DB9 (RS-485)',
+        termination: 'Điện trở đầu cuối 120Ω ở hai đầu tuyến bus',
+        wires: [
+          { pin: 'D+ / A (+)', signal: 'Data+ (Non-inverting)', color: 'Cam / Vàng', note: 'Nối song song A+ tới tất cả Slave' },
+          { pin: 'D- / B (-)', signal: 'Data- (Inverting)', color: 'Trắng / Xanh', note: 'Nối song song B- tới tất cả Slave' },
+          { pin: 'GND / SG', signal: 'Signal Ground / Shield', color: 'Đen / Bọc giáp', note: 'Nối đất một đầu chống vòng lặp đất' }
+        ],
+        leftLabel: 'PLC Master (RS-485)',
+        rightLabel: 'Biến tần / Slave #01',
+        lines: [
+          { y: 55, lPin: 'A (+)', rPin: 'A (+)', label: 'D+ (Twisted Pair A)', cls: 'text-info' },
+          { y: 105, lPin: 'B (-)', rPin: 'B (-)', label: 'D- (Twisted Pair B)', cls: 'text-light-primary dark:text-dark-primary' },
+          { y: 155, lPin: 'GND', rPin: 'GND', label: 'Signal Ground / Shield', cls: 'text-light-outline dark:text-dark-outline' }
+        ],
+        hasTerminator: '120Ω'
+      },
+      rs232: {
+        connector: 'DB9 Male (DTE) ↔ DB9 Female (DCE)',
+        termination: 'Không dùng điện trở đầu cuối (tối đa 15m)',
+        wires: [
+          { pin: 'Pin 2 (RXD)', signal: 'Receive Data', color: 'Nối Pin 3 bên kia', note: 'Đấu chéo Null-Modem TXD ↔ RXD' },
+          { pin: 'Pin 3 (TXD)', signal: 'Transmit Data', color: 'Nối Pin 2 bên kia', note: 'Mức điện áp ±12V' },
+          { pin: 'Pin 5 (GND)', signal: 'Signal Ground', color: 'Nối thẳng 5 — 5', note: 'Mốc tham chiếu điện áp chung' },
+          { pin: 'Pin 7/8', signal: 'RTS / CTS', color: 'Đấu chéo 7 ↔ 8', note: 'Bắt tay phần cứng (Hardware Flow)' }
+        ],
+        leftLabel: 'PC / HMI (DTE DB9)',
+        rightLabel: 'PLC / Thiết bị (DCE DB9)',
+        lines: [
+          { y: 45, lPin: '3 TXD', rPin: '2 RXD', label: 'TXD (3) ──▶ RXD (2)', cls: 'text-info', cross: true },
+          { y: 95, lPin: '2 RXD', rPin: '3 TXD', label: 'RXD (2) ◀── TXD (3)', cls: 'text-success', cross: true },
+          { y: 145, lPin: '7 RTS', rPin: '8 CTS', label: 'RTS (7) ↔ CTS (8)', cls: 'text-warning' },
+          { y: 185, lPin: '5 GND', rPin: '5 GND', label: 'GND (5) ─── GND (5)', cls: 'text-light-outline dark:text-dark-outline' }
+        ],
+        hasTerminator: null
+      },
+      rs485: {
+        connector: 'Terminal Block / RJ45 / DB9 (2-Wire Half-Duplex)',
+        termination: 'Bắt buộc 120Ω giữa A và B tại nút đầu & cuối',
+        wires: [
+          { pin: 'A / D+ (+)', signal: 'Differential Non-Inverting', color: 'Dây xoắn cặp A', note: 'Điện áp A > B ở trạng thái Idle' },
+          { pin: 'B / D- (-)', signal: 'Differential Inverting', color: 'Dây xoắn cặp B', note: 'Độ dài tối đa 1.200m @ 9600 bps' },
+          { pin: 'GND / SHLD', signal: 'Reference Ground', color: 'Lưới chống nhiễu', note: 'Giữ chênh áp Common-Mode < ±7V' }
+        ],
+        leftLabel: 'PLC Master (DE/RE)',
+        rightLabel: 'Daisy-Chain Slaves',
+        lines: [
+          { y: 55, lPin: 'A (+)', rPin: 'A (+)', label: 'Twisted Pair A (+)', cls: 'text-info' },
+          { y: 105, lPin: 'B (-)', rPin: 'B (-)', label: 'Twisted Pair B (-)', cls: 'text-light-primary dark:text-dark-primary' },
+          { y: 155, lPin: 'SG', rPin: 'SG', label: 'Common Ground (SG)', cls: 'text-light-outline dark:text-dark-outline' }
+        ],
+        hasTerminator: '120Ω'
+      },
+      canbus: {
+        connector: 'DB9 (Chuẩn CiA 303-1) / M12 5-pin',
+        termination: '120Ω giữa CAN_H (Pin 7) & CAN_L (Pin 2) ở 2 đầu',
+        wires: [
+          { pin: 'Pin 7 (CAN_H)', signal: 'CAN High (Dominant 3.5V)', color: 'Vàng / Trắng', note: 'Mức Recessive ~2.5V' },
+          { pin: 'Pin 2 (CAN_L)', signal: 'CAN Low (Dominant 1.5V)', color: 'Xanh lá / Nâu', note: 'Chênh áp Dominant ~2.0V' },
+          { pin: 'Pin 3 (GND)', signal: 'CAN_GND', color: 'Đen', note: 'Đất tham chiếu bộ thu phát CAN' },
+          { pin: 'Pin 9 (V+)', signal: 'Optional Power (+24V)', color: 'Đỏ (tùy chọn)', note: 'Cấp nguồn cho nút CANopen/DeviceNet' }
+        ],
+        leftLabel: 'ECU Động cơ (CiA DB9)',
+        rightLabel: 'Màn hình HMI / Node',
+        lines: [
+          { y: 55, lPin: '7 CAN_H', rPin: '7 CAN_H', label: 'CAN_H (Pin 7) — 3.5V Dom', cls: 'text-warning' },
+          { y: 105, lPin: '2 CAN_L', rPin: '2 CAN_L', label: 'CAN_L (Pin 2) — 1.5V Dom', cls: 'text-info' },
+          { y: 155, lPin: '3 GND', rPin: '3 GND', label: 'CAN_GND (Pin 3)', cls: 'text-light-outline dark:text-dark-outline' }
+        ],
+        hasTerminator: '120Ω'
+      },
+      profibus: {
+        connector: 'DB9 Profibus (Đầu nối tím có công tắc gạt)',
+        termination: 'Active Termination: 390Ω (+5V) – 220Ω (A/B) – 390Ω (GND)',
+        wires: [
+          { pin: 'Pin 3 (B)', signal: 'RxD/TxD-P (Data+)', color: 'Đỏ (Red)', note: 'Nối cực B trên đầu nối Profibus' },
+          { pin: 'Pin 8 (A)', signal: 'RxD/TxD-N (Data-)', color: 'Xanh lá (Green)', note: 'Nối cực A trên đầu nối Profibus' },
+          { pin: 'Pin 5 (DGND)', signal: 'Data Ground (0V)', color: 'Tham chiếu', note: 'Cấp nguồn cho điện trở đầu cuối' },
+          { pin: 'Pin 6 (VP)', signal: '+5V Power Output', color: 'Nội bộ', note: 'Kéo mức phân cực khi bật Terminator ON' }
+        ],
+        leftLabel: 'PLC Master (DB9 Pin)',
+        rightLabel: 'ET200S Slave (DB9 Pin)',
+        lines: [
+          { y: 55, lPin: '3 B-Red', rPin: '3 B-Red', label: 'Pin 3: RxD/TxD-P (Đỏ)', cls: 'text-accent-alert' },
+          { y: 105, lPin: '8 A-Grn', rPin: '8 A-Grn', label: 'Pin 8: RxD/TxD-N (Xanh)', cls: 'text-success' },
+          { y: 155, lPin: '5/6 VP', rPin: '5/6 VP', label: 'Pin 5 DGND / Pin 6 VP (+5V)', cls: 'text-light-outline dark:text-dark-outline' }
+        ],
+        hasTerminator: '220Ω Active'
+      },
+      fieldbus: {
+        connector: 'Trunk & Spur (2-Wire Intrinsically Safe)',
+        termination: '100Ω nối tiếp tụ 1µF ở hai đầu cáp Trunk',
+        wires: [
+          { pin: 'DATA+ (+)', signal: '+24VDC + Tín hiệu 31.25kbps', color: 'Cam / Đỏ', note: 'Cấp nguồn & truyền số trên cùng 2 dây' },
+          { pin: 'DATA- (-)', signal: 'Return / Reference', color: 'Xanh dương / Đen', note: 'Phân cực chuẩn IEC 61158-2' },
+          { pin: 'SHIELD', signal: 'Chống nhiễu 1 điểm', color: 'Lưới bọc giáp', note: 'Nối đất tại tủ điều khiển DCS' }
+        ],
+        leftLabel: 'DCS Power Conditioner',
+        rightLabel: 'Field Transmitter / Van',
+        lines: [
+          { y: 55, lPin: 'PWR/D+', rPin: 'DATA+', label: '+24VDC + Manchester Signal (+)', cls: 'text-accent-alert' },
+          { y: 105, lPin: 'PWR/D-', rPin: 'DATA-', label: 'Return / Signal (-)', cls: 'text-info' },
+          { y: 155, lPin: 'SHLD', rPin: 'SHLD', label: 'Shield (Nối đất 1 điểm)', cls: 'text-light-outline dark:text-dark-outline' }
+        ],
+        hasTerminator: '100Ω+1µF'
+      }
+    };
+
+    function renderPinout() {
+      const p = getActiveProtocol();
+      const spec = PINOUT_SPECS[p.id] || PINOUT_SPECS.modbus;
+      el.diagramStepLabel.textContent = `SƠ ĐỒ CHÂN & ĐẤU DÂY — ${p.name}`;
+
+      const wiresSvg = spec.lines.map(ln => `
+        <line x1="150" y1="${ln.y}" x2="450" y2="${ln.y}" stroke="currentColor" stroke-width="2.5" class="${ln.cls}" />
+        <rect x="215" y="${ln.y - 11}" width="170" height="18" rx="2" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1" />
+        <text x="300" y="${ln.y + 2}" text-anchor="middle" class="font-mono text-[10px] font-bold fill-light-on-surface dark:fill-dark-on-surface">${ln.label}</text>
+        <text x="142" y="${ln.y + 4}" text-anchor="end" class="font-mono text-[10px] font-bold fill-light-primary dark:fill-dark-primary">${ln.lPin}</text>
+        <text x="458" y="${ln.y + 4}" text-anchor="start" class="font-mono text-[10px] font-bold fill-light-primary dark:fill-dark-primary">${ln.rPin}</text>
+      `).join('');
+
+      const termSvg = spec.hasTerminator ? `
+        <line x1="175" y1="55" x2="175" y2="105" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2" class="text-warning" />
+        <rect x="157" y="70" width="36" height="18" rx="2" class="fill-warning" />
+        <text x="175" y="83" text-anchor="middle" fill="#FFFFFF" class="font-mono text-[9px] font-bold">${spec.hasTerminator}</text>
+        <line x1="425" y1="55" x2="425" y2="105" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2" class="text-warning" />
+        <rect x="407" y="70" width="36" height="18" rx="2" class="fill-warning" />
+        <text x="425" y="83" text-anchor="middle" fill="#FFFFFF" class="font-mono text-[9px] font-bold">${spec.hasTerminator}</text>
+      ` : '';
+
+      el.pinoutViewport.innerHTML = `
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <div>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary">${spec.connector}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${spec.termination}</p>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-xs bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">WIRING SCHEMATIC</span>
+          </div>
+
+          <svg viewBox="0 0 600 205" class="w-full max-w-2xl mx-auto h-auto select-none" role="img" aria-label="Sơ đồ đấu dây ${p.name}">
+            <rect x="15" y="20" width="135" height="170" rx="4" class="fill-light-surface-container-low dark:fill-dark-surface-container-high stroke-light-primary dark:stroke-dark-primary" stroke-width="1.5" />
+            <text x="82" y="14" text-anchor="middle" class="font-headline text-[11px] font-bold fill-light-primary dark:fill-dark-primary">${spec.leftLabel}</text>
+            <rect x="450" y="20" width="135" height="170" rx="4" class="fill-light-surface-container-low dark:fill-dark-surface-container-high stroke-light-primary dark:stroke-dark-primary" stroke-width="1.5" />
+            <text x="517" y="14" text-anchor="middle" class="font-headline text-[11px] font-bold fill-light-primary dark:fill-dark-primary">${spec.rightLabel}</text>
+            ${wiresSvg}
+            ${termSvg}
+          </svg>
+
+          <div class="overflow-x-auto border border-light-outline-variant dark:border-dark-outline-variant rounded-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                  <th class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">CHÂN / CỰC</th>
+                  <th class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">TÍN HIỆU</th>
+                  <th class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">MÀU / ĐẤU NỐI</th>
+                  <th class="px-gutter-md py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">GHI CHÚ KỸ THUẬT</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                ${spec.wires.map(w => `
+                  <tr>
+                    <td class="px-gutter-md py-gutter-xs font-mono text-mono-md font-bold text-light-primary dark:text-dark-primary">${w.pin}</td>
+                    <td class="px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">${w.signal}</td>
+                    <td class="px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${w.color}</td>
+                    <td class="px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${w.note}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- BAUD RATE VS CABLE LENGTH CALCULATOR -->
+          <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">straighten</span>
+              <div>
+                <div class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">TÍNH CHIỀU DÀI CÁP TỐI ĐA THEO BAUD RATE</div>
+                <div id="cable-calc-note" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chọn tốc độ truyền để xem giới hạn khoảng cách khuyến nghị.</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <select id="cable-baud-select" aria-label="Chọn tốc độ Baud" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-0">
+              </select>
+              <div class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-right">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-xs">TỐI ĐA:</span>
+                <span id="cable-max-dist" class="font-mono text-mono-md font-bold text-light-primary dark:text-dark-primary">1.200 m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const BAUD_TABLES = {
+        rs232: [
+          { baud: '2.400 bps', dist: '30 m', note: 'Cáp không bọc giáp chuẩn TIA-232 (< 2500 pF)' },
+          { baud: '9.600 bps', dist: '15 m', note: 'Khoảng cách tiêu chuẩn công nghiệp RS-232' },
+          { baud: '19.200 bps', dist: '10 m', note: 'Dùng cáp điện dung thấp (Low-Capacitance)' },
+          { baud: '115.200 bps', dist: '3 m', note: 'Khuyến nghị cáp ngắn có bọc giáp chống nhiễu' }
+        ],
+        rs485: [
+          { baud: '9.600 bps', dist: '1.200 m', note: 'Cáp xoắn đôi 24 AWG, trở kháng 120Ω' },
+          { baud: '19.200 bps', dist: '1.200 m', note: 'Phổ biến nhất cho Modbus RTU đường dài' },
+          { baud: '115.200 bps', dist: '400 m', note: 'Bắt buộc điện trở đầu cuối 120Ω hai đầu' },
+          { baud: '1 Mbps', dist: '100 m', note: 'Hạn chế nhánh rẽ (Stub length < 0.3m)' },
+          { baud: '10 Mbps', dist: '12 m', note: 'Cáp STP chuyên dụng tốc độ cao' }
+        ],
+        modbus: [
+          { baud: '9.600 bps', dist: '1.200 m', note: 'Modbus RTU qua RS-485 đường dài' },
+          { baud: '19.200 bps', dist: '1.000 m', note: 'Tốc độ mặc định của nhiều biến tần / PLC' },
+          { baud: '115.200 bps', dist: '300 m', note: 'Dùng trong tủ điện hoặc dây ngắn' },
+          { baud: '100 Mbps (TCP)', dist: '100 m / đoạn', note: 'Modbus TCP qua cáp Ethernet Cat5e/Cat6' }
+        ],
+        canbus: [
+          { baud: '125 kbps', dist: '500 m', note: 'Mạng CANopen / nhà máy diện rộng' },
+          { baud: '250 kbps', dist: '250 m', note: 'Chuẩn J1939 xe cơ giới & máy công trình' },
+          { baud: '500 kbps', dist: '100 m', note: 'Mạng động cơ ô tô / servo công nghiệp' },
+          { baud: '1 Mbps', dist: '40 m', note: 'Tốc độ tối đa CAN 2.0A/B (ISO 11898-2)' }
+        ],
+        profibus: [
+          { baud: '9.6 – 187.5 kbps', dist: '1.000 m', note: 'Cáp Profibus tím Type A (150Ω), 1 segment' },
+          { baud: '500 kbps', dist: '400 m', note: 'Dùng đầu nối có Active Termination' },
+          { baud: '1.5 Mbps', dist: '200 m', note: 'Tốc độ mặc định phổ biến của Siemens S7' },
+          { baud: '12 Mbps', dist: '100 m', note: 'Không được dùng nhánh rẽ (Stub = 0m)' }
+        ],
+        fieldbus: [
+          { baud: '31.25 kbps (Type A)', dist: '1.900 m', note: 'Cáp 18 AWG bọc giáp tổng, an toàn cháy nổ' },
+          { baud: '31.25 kbps (Type B)', dist: '1.200 m', note: 'Cáp xoắn đôi 22 AWG nhiều lõi' }
+        ]
+      };
+
+      const rows = BAUD_TABLES[p.id] || BAUD_TABLES.rs485;
+      const sel = document.getElementById('cable-baud-select');
+      const distEl = document.getElementById('cable-max-dist');
+      const noteEl = document.getElementById('cable-calc-note');
+      if (sel && distEl && noteEl) {
+        sel.innerHTML = rows.map((r, i) => `<option value="${i}">${r.baud}</option>`).join('');
+        const updateCalc = () => {
+          const item = rows[Number(sel.value) || 0];
+          distEl.textContent = item.dist;
+          noteEl.textContent = item.note;
+        };
+        sel.addEventListener('change', updateCalc);
+        updateCalc();
+      }
+    }
+
+    function renderAll() {
+      renderProtocolList();
+      el.diagramViewport.classList.add('hidden');
+      el.packetBuilderViewport.classList.add('hidden');
+      el.pinoutViewport.classList.add('hidden');
+
+      if (state.viewMode === 'builder') {
+        el.packetBuilderViewport.classList.remove('hidden');
+        renderPacketBuilder();
+      } else if (state.viewMode === 'pinout') {
+        el.pinoutViewport.classList.remove('hidden');
+        renderPinout();
+      } else {
+        el.diagramViewport.classList.remove('hidden');
+        renderDiagram();
+      }
+      renderPacketTable();
+      renderOverview();
+    }
+
+    window.selectProtocol = function(id) {
+      stopPlayback();
+      state.selectedId = id;
+      state.currentStep = 0;
+      renderAll();
+    };
+
+    window.jumpToStep = function(idx) {
+      stopPlayback();
+      state.currentStep = idx;
+      renderAll();
+    };
+
+    // Category tabs
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.cat;
+        document.querySelectorAll('.cat-tab').forEach(b => {
+          const active = b.dataset.cat === state.category;
+          b.setAttribute('aria-selected', active);
+          b.className = active
+            ? 'cat-tab px-gutter-sm py-gutter-xs rounded-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm uppercase'
+            : 'cat-tab px-gutter-sm py-gutter-xs rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase';
+        });
+        renderProtocolList();
+      });
+    });
+
+    // Search + Ctrl+K
+    el.searchInput.addEventListener('input', e => {
+      state.search = e.target.value;
+      renderProtocolList();
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        el.searchInput.focus();
+      }
+    });
+
+    // View mode tabs
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const activeCls = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm uppercase shrink-0 transition-colors duration-state-change';
+      const inactiveCls = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-sm uppercase shrink-0 transition-colors duration-state-change';
+      el.viewNetworkBtn.className = mode === 'network' ? activeCls : inactiveCls;
+      el.viewSequenceBtn.className = mode === 'sequence' ? activeCls : inactiveCls;
+      el.viewBuilderBtn.className = mode === 'builder' ? activeCls : inactiveCls;
+      el.viewPinoutBtn.className = mode === 'pinout' ? activeCls : inactiveCls;
+      el.viewNetworkBtn.setAttribute('aria-selected', mode === 'network');
+      el.viewSequenceBtn.setAttribute('aria-selected', mode === 'sequence');
+      el.viewBuilderBtn.setAttribute('aria-selected', mode === 'builder');
+      el.viewPinoutBtn.setAttribute('aria-selected', mode === 'pinout');
+      renderAll();
+    }
+    el.viewNetworkBtn.addEventListener('click', () => setViewMode('network'));
+    el.viewSequenceBtn.addEventListener('click', () => setViewMode('sequence'));
+    el.viewBuilderBtn.addEventListener('click', () => setViewMode('builder'));
+    el.viewPinoutBtn.addEventListener('click', () => setViewMode('pinout'));
+
+    // Playback controls
+    el.playPauseBtn.addEventListener('click', () => {
+      if (state.isPlaying) stopPlayback();
+      else startPlayback();
+    });
+    el.nextStepBtn.addEventListener('click', () => {
+      stopPlayback();
+      const proto = getActiveProtocol();
+      state.currentStep = (state.currentStep + 1) % proto.steps.length;
+      renderAll();
+    });
+    el.prevStepBtn.addEventListener('click', () => {
+      stopPlayback();
+      const proto = getActiveProtocol();
+      state.currentStep = (state.currentStep - 1 + proto.steps.length) % proto.steps.length;
+      renderAll();
+    });
+    el.resetBtn.addEventListener('click', () => {
+      stopPlayback();
+      state.currentStep = 0;
+      state.faultMode = 'none';
+      if (el.faultSelect) el.faultSelect.value = 'none';
+      renderAll();
+    });
+    el.speedSelect.addEventListener('change', e => {
+      state.speed = Number(e.target.value);
+      if (state.isPlaying) startPlayback();
+    });
+    if (el.faultSelect) {
+      el.faultSelect.addEventListener('change', e => {
+        state.faultMode = e.target.value;
+        renderAll();
+      });
+    }
+
+    // Panel collapse toggles
+    function updateCenterSpan() {
+      const leftHidden = el.leftSidebar.classList.contains('hidden');
+      const rightHidden = el.rightSidebar.classList.contains('hidden');
+      let span = 'lg:col-span-6';
+      if (leftHidden && rightHidden) span = 'lg:col-span-12';
+      else if (leftHidden || rightHidden) span = 'lg:col-span-9';
+      el.centerWorkbench.className = `${span} flex flex-col gap-gutter-md`;
+    }
+    el.toggleLeftBtn.addEventListener('click', () => {
+      el.leftSidebar.classList.toggle('hidden');
+      updateCenterSpan();
+    });
+    el.toggleRightBtn.addEventListener('click', () => {
+      el.rightSidebar.classList.toggle('hidden');
+      updateCenterSpan();
+    });
+
+    // Light / Dark theme toggle
+    el.themeDarkBtn.addEventListener('click', () => document.documentElement.classList.add('dark'));
+    el.themeLightBtn.addEventListener('click', () => document.documentElement.classList.remove('dark'));
+
+    renderAll();
+  </script>
+
+
+</body></html>
